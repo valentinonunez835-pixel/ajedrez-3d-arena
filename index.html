@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101626">
+  <meta name="description" content="Ajedrez 3D Arena: ajedrez custom, partidas online y retos contra la IA.">
+  <title>Ajedrez 3D Arena</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ajedrez 3D Arena inicio">
+        <span class="brand-mark">♞</span>
+        <span>AJEDREZ <b>3D ARENA</b></span>
+      </a>
+      <div id="account-bar" class="account-bar hidden">
+        <span id="user-label"></span>
+        <button id="sign-out" class="button button-quiet" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section id="auth-screen" class="auth-layout">
+      <div class="intro">
+        <p class="eyebrow">ESTRATEGIA · VARIANTES · ARENA ONLINE</p>
+        <h1>Tu próxima partida<br><span>empieza aquí.</span></h1>
+        <p class="intro-copy">Un tablero custom de 8 × 9, piezas especiales y duelos contra personas o la IA.</p>
+        <div class="feature-row"><span>♙</span> Piezas con habilidades únicas</div>
+        <div class="feature-row"><span>⚡</span> Partidas online en tiempo real</div>
+        <div class="feature-row"><span>◈</span> Camuflaje después de capturar</div>
+      </div>
+
+      <div class="auth-card">
+        <p class="eyebrow">BIENVENIDO A LA ARENA</p>
+        <h2 id="auth-title">Crea tu cuenta</h2>
+        <p id="auth-subtitle" class="muted">Regístrate o entra para jugar online.</p>
+        <form id="auth-form">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+          <button id="auth-submit" class="button button-primary" type="submit">Crear cuenta</button>
+        </form>
+        <button id="auth-toggle" class="text-button" type="button">¿Ya tienes cuenta? Inicia sesión</button>
+        <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+        <div id="setup-notice" class="setup-notice hidden">
+          <strong>El modo online necesita configuración.</strong>
+          <span>Agrega las claves de Supabase indicadas en el README para activar cuentas y multijugador.</span>
+        </div>
+        <button id="practice-button" class="button button-secondary" type="button">Probar contra la IA sin cuenta</button>
+      </div>
+    </section>
+
+    <section id="lobby-screen" class="lobby hidden">
+      <div class="lobby-heading">
+        <div>
+          <p class="eyebrow">LISTO PARA JUGAR</p>
+          <h1>Elige tu partida</h1>
+        </div>
+        <div class="mode-tabs" role="group" aria-label="Modo de juego">
+          <button id="mode-ai" class="mode-tab active" type="button">Contra IA</button>
+          <button id="mode-online" class="mode-tab" type="button">Multijugador</button>
+        </div>
+      </div>
+      <div class="lobby-grid">
+        <article class="mode-card">
+          <div class="mode-icon">♟</div>
+          <h2 id="mode-title">Reta a la IA</h2>
+          <p id="mode-description" class="muted">Escoge el nivel y empieza una partida en el tablero custom.</p>
+          <div id="difficulty-wrap" class="field">
+            <label for="difficulty">Dificultad</label>
+            <select id="difficulty">
+              <option value="1">Fácil</option>
+              <option value="2" selected>Normal</option>
+              <option value="3">Difícil</option>
+            </select>
+          </div>
+          <button id="start-button" class="button button-primary" type="button">Empezar partida</button>
+          <p id="lobby-message" class="message" role="status" aria-live="polite"></p>
+        </article>
+        <aside class="rules-card">
+          <p class="eyebrow">REGLAS DE LA ARENA</p>
+          <h2>Más que ajedrez clásico.</h2>
+          <ul>
+            <li><b>8 columnas × 9 filas</b> y dos filas centrales de piezas especiales.</li>
+            <li><b>Alfil Coronado:</b> se mueve como alfil y rey.</li>
+            <li><b>Dama-Rey:</b> se mueve como dama y rey.</li>
+            <li><b>Camuflaje:</b> tras capturar, cambia la apariencia y el movimiento de tu pieza.</li>
+          </ul>
+          <p class="small-note">En multijugador buscarás un rival conectado. Si no aparece en 20 segundos, podrás jugar contra la IA.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="game-screen" class="game-layout hidden">
+      <div class="board-area">
+        <div class="board-topline">
+          <button id="back-button" class="button button-quiet" type="button">← Salir</button>
+          <div id="game-status" class="status-pill">Tu turno</div>
+          <span id="game-mode-label" class="mode-label">CONTRA IA</span>
+        </div>
+        <div class="board-frame">
+          <div class="rank-labels" aria-hidden="true"><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+          <div id="chessboard" class="chessboard" role="grid" aria-label="Tablero de ajedrez 8 por 9"></div>
+        </div>
+        <div class="file-labels" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+      </div>
+      <aside class="game-sidebar">
+        <p class="eyebrow">PANEL DE PARTIDA</p>
+        <h2 id="game-title">Tu turno</h2>
+        <p id="piece-info" class="piece-info">Selecciona una pieza para ver sus habilidades.</p>
+        <div id="camouflage-panel" class="camouflage-panel hidden">
+          <label for="camouflage">Camuflaje desbloqueado</label>
+          <select id="camouflage">
+            <option value="">Pieza original</option>
+            <option value="p">Peón</option><option value="r">Torre</option>
+            <option value="n">Caballo</option><option value="b">Alfil</option>
+            <option value="q">Dama</option>
+          </select>
+          <button id="apply-camouflage" class="button button-secondary" type="button">Aplicar camuflaje</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot white-dot"></i> Blancas</span>
+          <span><i class="dot black-dot"></i> Negras</span>
+        </div>
+        <p class="small-note">Los peones avanzan hacia el lado contrario y se coronan al llegar al extremo. El rey debe protegerse del jaque.</p>
+      </aside>
+    </section>
+    <footer>AJEDREZ 3D ARENA <span>·</span> Un juego de estrategia y creatividad</footer>
+  </main>
+</body>
+</html>
