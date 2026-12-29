@@ -1,0 +1,115 @@
+:root {
+  color-scheme: dark;
+  --bg: #101626;
+  --panel: #171f32;
+  --panel-light: #1d2940;
+  --line: rgba(207, 220, 245, .12);
+  --muted: #98a5bb;
+  --text: #f4f6fb;
+  --accent: #ff5364;
+  --mint: #73e0b4;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 80% 10%, #202d49 0, transparent 42%), var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.shell { max-width: 1180px; margin: auto; padding: 0 28px; }
+.topbar { height: 80px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+.brand { color: var(--text); display: flex; align-items: center; gap: 11px; text-decoration: none; font: 600 13px 'Space Grotesk', sans-serif; letter-spacing: .12em; }
+.brand b { color: var(--mint); }
+.brand-mark { color: var(--mint); font-size: 30px; }
+.account-bar { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 13px; }
+.hidden { display: none !important; }
+.auth-layout { min-height: calc(100vh - 140px); display: grid; grid-template-columns: 1fr 420px; align-items: center; gap: 70px; padding: 54px 0; }
+.eyebrow { color: var(--mint); font: 700 10px 'Space Grotesk', sans-serif; letter-spacing: .17em; }
+h1, h2 { font-family: 'Space Grotesk', sans-serif; }
+.intro h1 { font-size: clamp(38px, 5.5vw, 66px); line-height: 1.05; letter-spacing: -.05em; margin: 15px 0; }
+.intro h1 span { color: var(--mint); }
+.intro-copy { max-width: 490px; color: var(--muted); font-size: 17px; line-height: 1.7; margin-bottom: 32px; }
+.feature-row { margin: 15px 0; color: #d4dbea; font-size: 14px; }
+.feature-row span { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 9px; color: var(--mint); border: 1px solid var(--line); border-radius: 8px; }
+.auth-card, .mode-card, .rules-card, .game-sidebar { border: 1px solid var(--line); background: rgba(23, 31, 50, .9); border-radius: 18px; box-shadow: 0 18px 60px #060a1466; }
+.auth-card { padding: 30px; }
+.auth-card h2, .mode-card h2, .rules-card h2, .game-sidebar h2 { margin: 8px 0; font-size: 23px; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.65; }
+label { display: block; margin: 17px 0 7px; font-size: 12px; color: #d5ddeb; font-weight: 600; }
+input, select { width: 100%; color: var(--text); background: #101727; border: 1px solid var(--line); padding: 12px; border-radius: 8px; outline: none; }
+input:focus, select:focus { border-color: var(--mint); }
+.button { border: 0; border-radius: 8px; padding: 12px 16px; font-weight: 700; transition: transform .15s, filter .15s; }
+.button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.button-primary { color: #14231f; background: var(--mint); width: 100%; margin-top: 20px; }
+.button-secondary { background: var(--accent); color: white; }
+.button-quiet { background: #263149; color: #e5eaf3; padding: 9px 12px; }
+.text-button { display: block; margin: 15px auto 0; padding: 5px; border: 0; background: none; color: var(--mint); font-size: 12px; }
+.message { min-height: 18px; font-size: 12px; color: var(--mint); margin: 12px 0 0; line-height: 1.5; }
+.message.error { color: #ff9eaa; }
+.setup-notice { display: grid; gap: 5px; padding: 12px; background: #3a2d20; color: #ffdc9a; border-radius: 8px; font-size: 11px; line-height: 1.5; }
+#practice-button { width: 100%; margin-top: 12px; border: 1px solid var(--line); color: var(--text); background: transparent; }
+.lobby { padding: 54px 0 45px; min-height: calc(100vh - 140px); }
+.lobby-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 25px; }
+.lobby-heading h1 { margin: 7px 0 0; font-size: 34px; }
+.mode-tabs { background: #0d1422; padding: 4px; border-radius: 9px; display: flex; gap: 4px; }
+.mode-tab { border: 0; color: var(--muted); background: transparent; padding: 9px 13px; border-radius: 7px; font-size: 12px; }
+.mode-tab.active { color: var(--text); background: #2a3854; }
+.lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mode-card, .rules-card { padding: 27px; }
+.mode-icon { font-size: 30px; color: var(--mint); }
+.mode-card .field { margin-top: 20px; }
+.mode-card .button-primary { margin-top: 18px; }
+.rules-card ul { padding-left: 18px; color: #c4cddd; font-size: 13px; line-height: 1.9; }
+.rules-card li { padding-left: 3px; }
+.small-note { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.game-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 30px; align-items: center; padding: 35px 0; min-height: calc(100vh - 140px); }
+.board-area { max-width: 690px; width: 100%; justify-self: center; }
+.board-topline { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+.status-pill { background: #25334c; border: 1px solid var(--line); padding: 8px 13px; border-radius: 99px; font-size: 12px; }
+.mode-label { color: var(--mint); font: 700 9px 'Space Grotesk', sans-serif; letter-spacing: .13em; }
+.board-frame { display: grid; grid-template-columns: 20px 1fr; gap: 7px; align-items: stretch; padding: 12px; background: #222f45; border-radius: 12px; box-shadow: 0 20px 45px #05091299; }
+.rank-labels { display: grid; grid-template-rows: repeat(9, 1fr); color: #aab6c9; font-size: 10px; text-align: center; }
+.rank-labels span, .file-labels span { display: grid; place-items: center; }
+.chessboard { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(9, 1fr); aspect-ratio: 8 / 9; overflow: hidden; border-radius: 4px; border: 1px solid #0a101c; transform: perspective(1200px) rotateX(1deg); }
+.square { position: relative; min-width: 0; border: 0; display: grid; place-items: center; padding: 0; }
+.square.light { background: #d8d7c8; }
+.square.dark { background: #667c7c; }
+.square.selected { box-shadow: inset 0 0 0 4px #ffd166; z-index: 1; }
+.square.last-move { background-image: linear-gradient(#ffe27a55, #ffe27a55); }
+.square.valid::after { content: ""; width: 25%; aspect-ratio: 1; border-radius: 50%; background: #13201666; position: absolute; }
+.square.capture::after { width: 83%; height: 83%; border: 4px solid #ff596cbb; background: transparent; }
+.piece { position: relative; z-index: 2; font-family: 'DejaVu Sans', sans-serif; font-size: clamp(20px, 4vw, 42px); line-height: 1; user-select: none; text-shadow: 0 2px 2px #0007; }
+.piece.white { color: #fffefa; -webkit-text-stroke: 1px #424957; }
+.piece.black { color: #1e2430; -webkit-text-stroke: 1px #c8d1d0; }
+.piece.special { font-size: clamp(16px, 3vw, 35px); color: var(--accent); -webkit-text-stroke: .5px #fff; }
+.file-labels { display: grid; grid-template-columns: repeat(8, 1fr); margin: 5px 3px 0 29px; color: #aab6c9; font-size: 10px; }
+.game-sidebar { padding: 22px; }
+.piece-info { min-height: 48px; background: #101727; color: #c8d2e2; font-size: 12px; padding: 12px; border-radius: 8px; line-height: 1.5; }
+.camouflage-panel { border-top: 1px solid var(--line); padding-top: 10px; }
+.camouflage-panel .button { width: 100%; margin-top: 10px; font-size: 11px; padding: 9px; }
+.legend { display: flex; gap: 15px; color: var(--muted); font-size: 11px; margin: 20px 0; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+.white-dot { background: white; }.black-dot { background: #55657c; }
+footer { height: 60px; display: flex; gap: 8px; justify-content: center; align-items: center; border-top: 1px solid var(--line); color: #7e8ba2; font: 600 9px 'Space Grotesk', sans-serif; letter-spacing: .12em; }
+footer span { color: var(--mint); }
+@media (max-width: 760px) {
+  .shell { padding: 0 16px; }
+  .topbar { height: 65px; }
+  .auth-layout { grid-template-columns: 1fr; gap: 20px; padding: 38px 0; }
+  .intro h1 { font-size: 43px; }
+  .intro-copy { font-size: 14px; }
+  .feature-row { display: inline-block; margin: 5px 10px 5px 0; font-size: 11px; }
+  .feature-row span { display: none; }
+  .auth-card { padding: 23px; }
+  .lobby-heading { display: block; }
+  .mode-tabs { margin-top: 18px; width: max-content; }
+  .lobby-grid { grid-template-columns: 1fr; }
+  .game-layout { grid-template-columns: 1fr; gap: 15px; padding: 20px 0; }
+  .game-sidebar { padding: 16px; }
+  .game-sidebar .small-note, .game-sidebar .legend { display: none; }
+}
